@@ -24,3 +24,9 @@ GitHub Pages có thể mất một chút thời gian để triển khai. Nếu v
 - Đóng hẳn ứng dụng/trình duyệt rồi mở lại.
 - Nếu đã cài PWA, mở lại sau khi có mạng để Service Worker tải bản mới.
 - Có thể thử tải lại trang hoặc xóa dữ liệu website nếu cache cũ vẫn còn.
+
+
+## Learning areas update
+- Added Chinese character writing practice with a 米字格 grid, tracing guide, clear and next-character controls.
+- Stroke-order animation uses HanziWriter from a CDN when online; the writing board still works offline.
+- Grouped Review and Quiz into one navigation area, and Reading and Speaking into another.

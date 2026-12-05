@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xuexi-hanyu-v6-pwa-3';
+const CACHE_NAME = 'xuexi-hanyu-v6-writing-hub-1';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
