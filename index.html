@@ -364,7 +364,6 @@ tr:hover td{background:var(--tr-hover)}
     <div class="header-menu-wrap">
       <button class="more-menu-btn" id="appMenuButton" type="button" aria-label="Mở menu" aria-haspopup="true" aria-expanded="false" onclick="toggleAppMenu(event)">⋮</button>
       <div class="app-menu" id="appMenu" role="menu" hidden>
-        <button type="button" role="menuitem" onclick="openSettingsFromMenu()"><span>⚙️</span><span>Cài đặt</span></button>
         <button type="button" role="menuitem" onclick="installAppFromMenu()"><span>📲</span><span>Cài đặt ứng dụng</span></button>
         <div class="menu-note" id="appMenuHint">Thêm 学习汉语 vào màn hình chính</div>
       </div>
@@ -416,6 +415,7 @@ tr:hover td{background:var(--tr-hover)}
     <button class="tab" data-tab="reading">Luyện đọc</button>
     <button class="tab" data-tab="speaking">Luyện nói</button>
     <button class="tab" data-tab="schedule">Lịch học <span class="badge" id="navSchedBadge">0</span></button>
+    <button class="tab" data-tab="settings">Cài đặt</button>
   </nav>
 
   <!-- TỔNG QUAN -->
@@ -2254,10 +2254,6 @@ function closeAppMenu() {
   if (!appMenu || appMenu.hidden) return;
   appMenu.hidden = true;
   appMenuButton.setAttribute('aria-expanded', 'false');
-}
-function openSettingsFromMenu() {
-  closeAppMenu();
-  showTab('settings');
 }
 document.addEventListener('click', event => {
   if (!event.target.closest('.header-menu-wrap')) closeAppMenu();
