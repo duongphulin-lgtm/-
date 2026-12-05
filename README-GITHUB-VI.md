@@ -19,9 +19,3 @@
 - iPhone: mở bằng Safari → **Chia sẻ** → **Thêm vào màn hình chính**.
 
 Lưu ý: trình duyệt/hệ điều hành vẫn yêu cầu người dùng xác nhận cài đặt; website không thể tự cài ứng dụng mà bỏ qua xác nhận này.
-
-## Khu vực học tập V6 mới
-- **Luyện viết:** chọn từ trong kho, chọn từng chữ Hán, tập viết trong ô vuông 米字格 có đường ngang, dọc và hai đường chéo; có chữ mẫu mờ, làm lại và chuyển chữ.
-- **Xem thứ tự nét:** dùng HanziWriter từ CDN khi có kết nối Internet. Nếu không có mạng, bảng tập viết và chữ mẫu mờ vẫn hoạt động.
-- **Ôn tập & Kiểm tra:** gom thành một khu vực với hai tab con riêng.
-- **Luyện đọc & Nói:** gom thành một khu vực khác với hai tab con riêng để không lẫn với ôn tập/kiểm tra.

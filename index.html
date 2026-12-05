@@ -227,7 +227,6 @@ details.compact-box[open] summary{margin-bottom:10px}
 }
 .hanzi-cell.solid-char{color:var(--ink)}
 canvas.draw-pad{
-  width:min(100%,380px);height:auto;aspect-ratio:1/1;
   border:2px solid var(--input-border);border-radius:14px;background:#ffffff;
   cursor:crosshair;touch-action:none;display:block;margin:12px auto;
 }
@@ -352,29 +351,6 @@ tr:hover td{background:var(--tr-hover)}
   .streak-pill{font-size:11px;padding:4px 8px}
   .theme-toggle{padding:5px 8px}
 }
-
-/* Bố cục học tập theo khu vực */
-.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:6px;background:var(--soft,rgba(148,163,184,.10));border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}
-.subtab{border:0!important;background:transparent!important;color:var(--muted)!important;border-radius:10px!important;padding:9px 15px!important;font-weight:700}
-.subtab.active{background:var(--card)!important;color:var(--text)!important;box-shadow:0 2px 10px rgba(0,0,0,.10)}
-.writing-card{max-width:760px;margin:0 auto}
-.writing-controls{display:grid;grid-template-columns:2fr 1fr;gap:12px}
-.writing-word-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px}
-.writing-hanzi{font-size:42px;line-height:1.15;font-family:"Noto Serif SC","Microsoft YaHei",serif;font-weight:600}
-.writing-pinyin{font-size:15px;color:var(--brand);margin-top:4px}
-.writing-meaning{font-size:14px;color:var(--muted);margin-top:3px}
-.writing-index{font-size:13px;color:var(--muted);white-space:nowrap}
-.writing-board-wrap{width:min(100%,440px);margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.12);touch-action:none}
-#writingCanvas{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;cursor:crosshair}
-.writing-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
-.writing-tip{text-align:center;margin:12px 0 0}
-@media(max-width:640px){.writing-controls{grid-template-columns:1fr}.writing-actions button{flex:1 1 42%}.subnav{width:100%}.subtab{flex:1}}
-
-
-.writing-stroke-box{margin:16px auto 0;padding:14px;border:1px solid var(--line);border-radius:14px;max-width:320px;text-align:center;background:var(--card)}
-.writing-stroke-head{display:flex;align-items:center;justify-content:space-between}
-.writing-stroke-demo{width:220px;height:220px;margin:8px auto 0}
-.writing-stroke-demo svg{max-width:100%;max-height:100%}
 </style>
 </head>
 <body>
@@ -435,9 +411,10 @@ tr:hover td{background:var(--tr-hover)}
   <nav id="mainNav">
     <button class="tab active" data-tab="home">Tổng quan</button>
     <button class="tab" data-tab="vocab">Nhóm & Kho từ</button>
-    <button class="tab" data-tab="writing">Luyện viết</button>
-    <button class="tab" data-tab="review">Ôn tập & Kiểm tra <span class="badge" id="navDueBadge">0</span></button>
-    <button class="tab" data-tab="reading">Luyện đọc & Nói</button>
+    <button class="tab" data-tab="review">Ôn tập <span class="badge" id="navDueBadge">0</span></button>
+    <button class="tab" data-tab="quiz">Kiểm tra</button>
+    <button class="tab" data-tab="reading">Luyện đọc</button>
+    <button class="tab" data-tab="speaking">Luyện nói</button>
     <button class="tab" data-tab="schedule">Lịch học <span class="badge" id="navSchedBadge">0</span></button>
   </nav>
 
@@ -494,52 +471,6 @@ tr:hover td{background:var(--tr-hover)}
 
     <!-- Danh sách các nhóm chứa từ vựng bên trong -->
     <div id="vocabGroupsAccordion"></div>
-  </section>
-
-  <!-- LUYỆN VIẾT CHỮ HÁN -->
-  <section id="writing" class="panel">
-    <div class="review-toolbar">
-      <div>
-        <h2>✍️ Luyện viết chữ Hán</h2>
-        <p class="sub">Luyện từng chữ với ô vuông 米字格 để căn nét và giữ bố cục.</p>
-      </div>
-    </div>
-    <div class="card-box writing-card">
-      <div class="writing-controls">
-        <div class="field">
-          <label>Chọn từ vựng</label>
-          <select id="writingWordSelect" onchange="selectWritingWord(this.value)"></select>
-        </div>
-        <div class="field">
-          <label>Chữ cần luyện</label>
-          <select id="writingCharSelect" onchange="selectWritingChar(Number(this.value))"></select>
-        </div>
-      </div>
-      <div class="writing-word-head">
-        <div>
-          <div class="writing-hanzi" id="writingHanzi">汉</div>
-          <div class="writing-pinyin" id="writingPinyin"></div>
-          <div class="writing-meaning" id="writingMeaning">Chọn từ trong kho để bắt đầu</div>
-        </div>
-        <div class="writing-index" id="writingIndex"></div>
-      </div>
-      <div class="writing-board-wrap">
-        <canvas id="writingCanvas" width="440" height="440" aria-label="Bảng tập viết chữ Hán"></canvas>
-      </div>
-      <div class="writing-actions">
-        <button class="secondary" onclick="clearWritingCanvas()">↺ Làm lại</button>
-        <button class="secondary" onclick="toggleWritingGuide()" id="writingGuideButton">Ẩn chữ mờ</button>
-        <button class="secondary" onclick="showWritingStrokeHint()">✦ Xem thứ tự nét</button>
-        <button onclick="nextWritingChar()">Chữ tiếp theo →</button>
-      </div>
-      <p class="sub writing-tip" id="writingTip">Mẹo: viết cân đối trong ô, bắt đầu từ trên xuống dưới và trái sang phải.</p>
-      <div class="writing-stroke-box" id="writingStrokeHint" hidden>
-        <div class="writing-stroke-head"><strong>Thứ tự các nét</strong><button class="ghost sm" onclick="closeWritingStrokeHint()">Đóng</button></div>
-        <div id="writingStrokeDemo" class="writing-stroke-demo"></div>
-        <p class="sub" id="writingStrokeStatus">Đang chuẩn bị dữ liệu nét chữ…</p>
-        <button class="secondary sm" onclick="replayWritingStroke()">↻ Xem lại</button>
-      </div>
-    </div>
   </section>
 
   <!-- ÔN TẬP NGẮT QUÃNG -->
@@ -971,17 +902,11 @@ applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 /* NAVIGATION */
 function showTab(id) {
   document.querySelectorAll('.panel').forEach(x => x.classList.toggle('active', x.id === id));
-  const mainTab = (id === 'quiz') ? 'review' : (id === 'speaking') ? 'reading' : id;
-  document.querySelectorAll('#mainNav .tab').forEach(x => x.classList.toggle('active', x.dataset.tab === mainTab));
-  document.querySelectorAll('.subtab').forEach(x => {
-    const target = x.getAttribute('onclick') || '';
-    x.classList.toggle('active', target.includes(`showTab('${id}')`));
-  });
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === id));
   if (id === 'home') renderHome();
   if (id === 'vocab') renderVocabGroups();
   if (id === 'review') renderReview();
   if (id === 'reading') renderReadingGroupChoices();
-  if (id === 'writing') { setupWritingCanvas(); renderWritingPractice(); }
   if (id === 'schedule') renderSchedule();
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.tab));
@@ -1447,7 +1372,7 @@ let reviewPinyinVisible = true;
 function toggleReviewPinyin(){reviewPinyinVisible=!reviewPinyinVisible;const el=document.getElementById('reviewPinyin');if(el)el.style.display=reviewPinyinVisible?'block':'none';}
 function moveReview(delta){const groupF=document.getElementById('reviewGroupFilter')?.value||'';const onlyWeak=document.getElementById('reviewOnlyWeak')?.checked;const list=db.words.filter(w=>(!groupF||w.group===groupF)&&(onlyWeak?(w.status==='weak'||(w.wrongCount||0)>0):w.due<=Date.now())).sort((a,b)=>(b.wrongCount||0)-(a.wrongCount||0)||a.due-b.due);let i=list.findIndex(w=>w.id===currentReview?.id);currentReview=list[(i+delta+list.length)%list.length]||null;renderReview();}
 function shuffleReview(){currentReview=null;renderReview();}
-function openWritingForReview(){if(!currentReview)return;showTab('writing');const sel=document.getElementById('writingWordSelect');if(sel){sel.value=currentReview.id;selectWritingWord(currentReview.id);}}
+function openWritingForReview(){if(!currentReview)return;showTab('quiz');document.getElementById('quizType').value='write';startQuiz([currentReview]);}
 function startReviewMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Trình duyệt chưa hỗ trợ nhận diện giọng nói.');return;}const r=new SR();r.lang='zh-CN';r.onresult=e=>{const said=e.results[0][0].transcript;alert('Bạn vừa đọc: '+said+'\nTừ mục tiêu: '+currentReview.han);};r.start();}
 function revealAnswer() {
   const ans = document.getElementById('answer');
@@ -1602,7 +1527,7 @@ function renderQuizQuestion() {
     const chars = [...q.han];
     bodyHtml = `
       <div class="meaning" style="font-size:20px;margin:12px 0">${esc(q.meaning)} (${esc(q.pin)})</div>
-      <canvas id="drawPad" class="draw-pad" width="360" height="360" aria-label="Ô vuông 米字格 để viết đáp án"></canvas>
+      <canvas id="drawPad" class="draw-pad" width="300" height="200"></canvas>
       <div class="actions" style="justify-content:center">
         <button class="ghost sm" onclick="clearCanvas()">🧹 Xóa</button>
         <button class="secondary sm" onclick="document.getElementById('writeRevealBox').style.display='block'">👁 Đáp án</button>
@@ -1754,244 +1679,50 @@ function retryWrongQuestions() {
   else if (wrongPool.length === 1) {showTab('review');currentReview=wrongPool[0];renderReview();}
 }
 
-
-/* LUYỆN VIẾT CHỮ HÁN - Ô VUÔNG 米字格 */
-let writingWord = null;
-let writingCharIndex = 0;
-let writingGuideVisible = true;
-let writingDrawing = false;
-let writingLastPoint = null;
-
-function renderWritingPractice(preferredId) {
-  const wordSelect = document.getElementById('writingWordSelect');
-  const charSelect = document.getElementById('writingCharSelect');
-  if (!wordSelect || !charSelect) return;
-  const previous = preferredId || wordSelect.value;
-  const words = [...db.words].sort((a,b) => (a.group || '').localeCompare(b.group || '') || a.han.localeCompare(b.han));
-  wordSelect.innerHTML = words.length
-    ? words.map(w => `<option value="${esc(w.id)}">${esc(w.han)} · ${esc(w.pin || '')} · ${esc(w.meaning || '')}</option>`).join('')
-    : '<option value="">Chưa có từ vựng</option>';
-  if (!words.length) {
-    writingWord = null;
-    document.getElementById('writingHanzi').textContent = '汉';
-    document.getElementById('writingPinyin').textContent = '';
-    document.getElementById('writingMeaning').textContent = 'Hãy thêm từ vào Kho từ vựng trước nhé.';
-    charSelect.innerHTML = '';
-    drawWritingBoard();
-    return;
-  }
-  wordSelect.value = words.some(w => w.id === previous) ? previous : words[0].id;
-  selectWritingWord(wordSelect.value);
-}
-function selectWritingWord(id) {
-  writingWord = db.words.find(w => w.id === id) || null;
-  writingCharIndex = 0;
-  const chars = writingWord ? [...writingWord.han] : [];
-  const sel = document.getElementById('writingCharSelect');
-  if (sel) sel.innerHTML = chars.map((c,i) => `<option value="${i}">${i+1}. ${esc(c)}</option>`).join('');
-  updateWritingCharacter();
-}
-function selectWritingChar(index) {
-  writingCharIndex = Math.max(0, Math.min(index, writingWord ? [...writingWord.han].length - 1 : 0));
-  updateWritingCharacter();
-}
-function updateWritingCharacter() {
-  const chars = writingWord ? [...writingWord.han] : [];
-  const ch = chars[writingCharIndex] || '汉';
-  document.getElementById('writingHanzi').textContent = ch;
-  document.getElementById('writingPinyin').textContent = writingWord?.pin || '';
-  document.getElementById('writingMeaning').textContent = writingWord?.meaning || '';
-  document.getElementById('writingIndex').textContent = chars.length ? `Chữ ${writingCharIndex+1}/${chars.length}` : '';
-  const select = document.getElementById('writingCharSelect');
-  if (select && select.value !== String(writingCharIndex)) select.value = String(writingCharIndex);
-  clearWritingCanvas();
-}
-function nextWritingChar() {
-  if (!writingWord) return;
-  const chars = [...writingWord.han];
-  writingCharIndex = (writingCharIndex + 1) % chars.length;
-  updateWritingCharacter();
-}
-function toggleWritingGuide() {
-  writingGuideVisible = !writingGuideVisible;
-  document.getElementById('writingGuideButton').textContent = writingGuideVisible ? 'Ẩn chữ mờ' : 'Hiện chữ mờ';
-  drawWritingBoard();
-}
-let writingStrokePlayer = null;
-let writingStrokeLoading = null;
-function closeWritingStrokeHint() {
-  document.getElementById('writingStrokeHint').hidden = true;
-}
-async function showWritingStrokeHint() {
-  const hint = document.getElementById('writingStrokeHint');
-  hint.hidden = false;
-  await replayWritingStroke();
-}
-async function replayWritingStroke() {
-  const demo = document.getElementById('writingStrokeDemo');
-  const status = document.getElementById('writingStrokeStatus');
-  const ch = writingWord ? [...writingWord.han][writingCharIndex] : '';
-  if (!ch) { status.textContent = 'Hãy chọn một chữ Hán trước.'; return; }
-  demo.innerHTML = '';
-  status.textContent = 'Đang tải thứ tự nét chữ…';
-  try {
-    if (!window.HanziWriter) {
-      if (!writingStrokeLoading) {
-        writingStrokeLoading = new Promise((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src = 'https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js';
-          script.onload = resolve;
-          script.onerror = () => reject(new Error('Không tải được thư viện nét chữ'));
-          document.head.appendChild(script);
-        });
-      }
-      await writingStrokeLoading;
-    }
-    writingStrokePlayer = HanziWriter.create(demo, ch, {
-      width: 220, height: 220, padding: 8, showOutline: true,
-      showCharacter: false, strokeAnimationSpeed: 1,
-      delayBetweenStrokes: 350, strokeColor: '#64748b',
-      radicalColor: '#4f46e5', outlineColor: '#94a3b8'
-    });
-    status.textContent = 'Quan sát từng nét, sau đó tự viết lại ở ô vuông bên trên.';
-    writingStrokePlayer.animateCharacter();
-  } catch (err) {
-    status.textContent = 'Chưa tải được dữ liệu thứ tự nét. Bạn vẫn có thể luyện viết bằng chữ mẫu mờ trong ô vuông.';
-  }
-}
-function drawWritingBoard() {
-  const canvas = document.getElementById('writingCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width, h = canvas.height;
-  ctx.clearRect(0,0,w,h);
-  ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--card').trim() || '#1e293b';
-  ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle = 'rgba(148,163,184,.32)';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([]);
-  ctx.strokeRect(2,2,w-4,h-4);
-  ctx.save();
-  ctx.strokeStyle = 'rgba(148,163,184,.35)';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([9,9]);
-  ctx.beginPath();
-  ctx.moveTo(w/2,0); ctx.lineTo(w/2,h);
-  ctx.moveTo(0,h/2); ctx.lineTo(w,h/2);
-  ctx.moveTo(0,0); ctx.lineTo(w,h);
-  ctx.moveTo(w,0); ctx.lineTo(0,h);
-  ctx.stroke();
-  ctx.restore();
-  if (writingGuideVisible) {
-    const ch = writingWord ? [...writingWord.han][writingCharIndex] : '汉';
-    ctx.fillStyle = 'rgba(148,163,184,.30)';
-    ctx.font = '300 300px "Noto Serif SC","Microsoft YaHei",serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(ch || '汉',w/2,h/2+10);
-  }
-}
-function clearWritingCanvas() { drawWritingBoard(); }
-function setupWritingCanvas() {
-  const canvas = document.getElementById('writingCanvas');
-  if (!canvas || canvas.dataset.ready) return;
-  canvas.dataset.ready = '1';
-  const ctx = canvas.getContext('2d');
-  const point = e => {
-    const r = canvas.getBoundingClientRect();
-    return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
-  };
-  canvas.addEventListener('pointerdown', e => {
-    writingDrawing = true;
-    writingLastPoint = point(e);
-    canvas.setPointerCapture?.(e.pointerId);
-    ctx.beginPath(); ctx.moveTo(writingLastPoint.x,writingLastPoint.y);
-  });
-  canvas.addEventListener('pointermove', e => {
-    if (!writingDrawing) return;
-    const p = point(e);
-    ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue('--text').trim() || '#f8fafc';
-    ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.lineTo(p.x,p.y); ctx.stroke(); writingLastPoint = p;
-  });
-  const stop = () => { writingDrawing = false; writingLastPoint = null; };
-  canvas.addEventListener('pointerup',stop);
-  canvas.addEventListener('pointercancel',stop);
-  canvas.addEventListener('pointerleave',stop);
-  drawWritingBoard();
-}
-
-/* CANVAS HELPER - Ô vuông 米字格 cho phần kiểm tra viết */
-function drawQuizWritingGrid(canvas) {
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width, h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, w, h);
-  // Viền ô vuông
-  ctx.strokeStyle = '#cbd5e1';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([]);
-  ctx.strokeRect(2, 2, w - 4, h - 4);
-  // Đường định hướng 米字格: ngang, dọc và hai đường chéo
-  ctx.save();
-  ctx.strokeStyle = '#cbd5e1';
-  ctx.lineWidth = 1.6;
-  ctx.setLineDash([7, 7]);
-  ctx.beginPath();
-  ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
-  ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
-  ctx.moveTo(0, 0); ctx.lineTo(w, h);
-  ctx.moveTo(w, 0); ctx.lineTo(0, h);
-  ctx.stroke();
-  ctx.restore();
-}
-
+/* CANVAS HELPER */
 function setupCanvas() {
   const canvas = document.getElementById('drawPad');
   if (!canvas) return;
-  drawQuizWritingGrid(canvas);
-  if (canvas.dataset.ready === '1') return;
-  canvas.dataset.ready = '1';
   const ctx = canvas.getContext('2d');
+  ctx.lineWidth = 4.5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#111827';
+
+  ctx.save();
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(canvas.width / 2, 0); ctx.lineTo(canvas.width / 2, canvas.height);
+  ctx.moveTo(0, canvas.height / 2); ctx.lineTo(canvas.width, canvas.height / 2);
+  ctx.stroke();
+  ctx.restore();
+
   let drawing = false;
   const getPos = e => {
     const rect = canvas.getBoundingClientRect();
-    return {
-      x: (e.clientX - rect.left) * canvas.width / rect.width,
-      y: (e.clientY - rect.top) * canvas.height / rect.height
-    };
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: clientX - rect.left, y: clientY - rect.top };
   };
-  canvas.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    drawing = true;
-    canvas.setPointerCapture?.(e.pointerId);
-    const p = getPos(e);
-    ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
-  });
-  canvas.addEventListener('pointermove', e => {
-    if (!drawing) return;
-    e.preventDefault();
-    const p = getPos(e);
-    ctx.strokeStyle = '#111827';
-    ctx.lineWidth = 5.5;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
-  });
-  const stop = () => { drawing = false; };
-  canvas.addEventListener('pointerup', stop);
-  canvas.addEventListener('pointercancel', stop);
-  canvas.addEventListener('pointerleave', stop);
+  const start = e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+  const move = e => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+  const end = () => { drawing = false; };
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.addEventListener('touchend', end);
 }
 
 function clearCanvas() {
   const canvas = document.getElementById('drawPad');
   if (!canvas) return;
-  drawQuizWritingGrid(canvas);
+  canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+  setupCanvas();
 }
 
 /* LUYỆN ĐỌC */
