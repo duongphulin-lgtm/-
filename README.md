@@ -1,19 +1,26 @@
-# 学习汉语 — Ứng dụng tự học tiếng Trung (v6)
+# 学习汉语 V6 – GitHub Pages + PWA
 
-## Nâng cấp ở bản v6
-- **Ôn tập dạng flashcard:** thẻ trung tâm, Hán tự lớn, Pinyin bật/tắt, loa, nhận diện giọng nói (nếu trình duyệt hỗ trợ), nút Viết, tiến độ, trộn và chuyển thẻ. Hỗ trợ phím ←/→, Space/Enter, S và 1–4.
-- **Kiểm tra tập trung:** giao diện toàn màn hình, ẩn thống kê và điều hướng trong lúc làm bài; ẩn/hiện Pinyin; phím 1–4 chọn đáp án, Enter/→ sang câu, Esc thoát. Sau mỗi câu có phản hồi, đáp án và ví dụ (nếu có), có thể gắn cờ từ cần ôn; cuối bài có danh sách từ sai và nút ôn lại.
-- **Phân loại từ mới:** gợi ý nhóm theo một bộ từ HSK tích hợp và từ khóa nghĩa tiếng Việt; áp dụng khi thêm từng từ hoặc nhập hàng loạt. Với từ chưa có trong bộ nhận diện, ứng dụng giữ nhóm đã chọn thay vì đoán cấp HSK. Đây là phân loại heuristic ngoại tuyến, không phải từ điển HSK đầy đủ.
-- **Thống kê thu gọn:** 4 thẻ thống kê được ẩn mặc định và mở bằng một lần bấm.
-- **Giữ nguyên dữ liệu:** tiếp tục sử dụng khóa localStorage `study-ai-v1` của bản trước, không cần xóa dữ liệu.
+## Cập nhật phiên bản
+1. Giải nén toàn bộ ZIP này.
+2. Mở repository GitHub Pages hiện tại.
+3. Chọn **Add file → Upload files**.
+4. Kéo toàn bộ nội dung trong thư mục đã giải nén (bao gồm `index.html`, `service-worker.js`, `manifest.webmanifest`, `icons/`) vào repository.
+5. Chọn **Commit changes**. Giữ đúng thư mục gốc của website, không tạo thêm thư mục lồng bên ngoài.
 
-## Cài đặt như ứng dụng trên màn hình chính (PWA)
-- Bản này có `manifest.webmanifest`, biểu tượng ứng dụng và `service-worker.js` để hỗ trợ cài đặt và mở lại khi ngoại tuyến sau lần tải đầu.
-- **Quan trọng:** PWA cần được đưa lên một địa chỉ HTTPS (ví dụ GitHub Pages, Netlify hoặc hosting riêng). Mở trực tiếp `index.html` bằng `file://` chỉ dùng được website, không thể cài PWA.
-- Android/Chrome: mở URL HTTPS → menu ⋮ → “Cài đặt ứng dụng” hoặc nút “Cài đặt 学习汉语” trong mục Cài đặt.
-- iPhone/iPad: mở URL HTTPS bằng Safari → Chia sẻ → “Thêm vào MH chính”.
-- Máy tính: mở URL HTTPS bằng Chrome/Edge → chọn biểu tượng cài đặt trên thanh địa chỉ hoặc menu trình duyệt.
-- Lần đầu cần có kết nối mạng để tải ứng dụng; sau đó service worker lưu bộ khung ứng dụng để hỗ trợ mở ngoại tuyến. Một số tính năng như nhận diện giọng nói vẫn tùy trình duyệt và kết nối mạng.
+## Điểm mới
+- Giao diện tối có màu chữ tương phản tốt hơn: chữ trắng trên nút chính, chữ sáng trên nền tối, màu nhấn dễ nhìn.
+- Phần **Luyện nói & Đánh giá phát âm** có giao diện đánh giá riêng.
+- Nhận diện phần đọc tiếng Trung, đối chiếu từng ký tự với câu mẫu.
+- Đánh dấu ký tự khớp, đọc khác, bị thiếu và đọc thừa; có phần gợi ý luyện lại.
+- Lưu ý: đây là đối chiếu văn bản từ Speech Recognition, chưa phải hệ thống chấm chính xác thanh điệu/âm vị.
+- Đổi mã cache Service Worker để trình duyệt nhận bản mới.
 
-## Chạy bản web thông thường
-Giải nén ZIP và mở `Study-AI/index.html` bằng Chrome hoặc Edge. Một số tính năng nhận diện giọng nói cần trình duyệt hỗ trợ và có thể yêu cầu quyền micro.
+## Cài trên điện thoại
+- Android: mở URL HTTPS bằng Chrome → menu trình duyệt → **Cài đặt ứng dụng**.
+- iPhone: mở URL HTTPS bằng Safari → **Chia sẻ** → **Thêm vào màn hình chính**.
+
+## Sau khi cập nhật
+GitHub Pages có thể mất một chút thời gian để triển khai. Nếu vẫn thấy bản cũ:
+- Đóng hẳn ứng dụng/trình duyệt rồi mở lại.
+- Nếu đã cài PWA, mở lại sau khi có mạng để Service Worker tải bản mới.
+- Có thể thử tải lại trang hoặc xóa dữ liệu website nếu cache cũ vẫn còn.

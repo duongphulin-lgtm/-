@@ -56,11 +56,11 @@ body.dark-theme{
   --input-bg:#121216;
   --input-border:#32323a;
   --header-bg:linear-gradient(135deg,#000000 0%,#18181b 100%);
-  --brand:#ffffff;
-  --brand-hover:#e4e4e7;
-  --brand-soft:#242429;
-  --brand-soft-hover:#2f2f37;
-  --brand-border:#52525b;
+  --brand:#818cf8;
+  --brand-hover:#a5b4fc;
+  --brand-soft:#29264a;
+  --brand-soft-hover:#37315f;
+  --brand-border:#55508a;
   --ghost-bg:#222227;
   --ghost-hover:#2e2e35;
   --ghost-ink:#e4e4e7;
@@ -90,6 +90,14 @@ header{
 }
 .brand{font-size:21px;font-weight:800;letter-spacing:.4px;display:flex;align-items:center;gap:8px}
 .header-right{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
+.header-menu-wrap{position:relative;display:flex;align-items:center}
+.more-menu-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.more-menu-btn:hover{background:rgba(255,255,255,.24)}
+.app-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:1000;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,.22);color:var(--ink)}
+.app-menu[hidden]{display:none}
+.app-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:var(--ink);text-align:left;font:inherit;font-weight:650;cursor:pointer}
+.app-menu button:hover{background:var(--soft,var(--tr-hover))}
+.app-menu .menu-note{padding:7px 12px 5px;color:var(--muted);font-size:11px;line-height:1.4}
 .streak-pill{background:rgba(255,255,255,0.14);padding:5px 11px;border-radius:99px;font-weight:600}
 .theme-toggle{
   background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.22);
@@ -115,13 +123,13 @@ nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
 }
 .tab:hover{border-color:var(--brand-border);color:var(--ink)}
 .tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-body.dark-theme .tab.active{color:#0b0b0d;font-weight:750}
+body.dark-theme .tab.active{color:#ffffff;font-weight:750}
 .tab .badge{
   display:inline-block;margin-left:4px;padding:1px 6px;border-radius:99px;
   font-size:11px;background:rgba(128,128,128,0.16);
 }
 .tab.active .badge{background:rgba(255,255,255,0.25);color:#fff}
-body.dark-theme .tab.active .badge{background:rgba(0,0,0,0.16);color:#0b0b0d}
+body.dark-theme .tab.active .badge{background:rgba(255,255,255,0.18);color:#ffffff}
 
 .panel{display:none;animation:fadeIn .16s ease}
 .panel.active{display:block}
@@ -147,7 +155,7 @@ button{
   font-weight:650;font-size:13.5px;cursor:pointer;transition:all .15s ease;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
-body.dark-theme button:not(.secondary):not(.ghost):not(.danger):not(.theme-toggle):not(.match-card){color:#0b0b0d;font-weight:750}
+body.dark-theme button:not(.secondary):not(.ghost):not(.danger):not(.theme-toggle):not(.match-card){color:#ffffff;font-weight:700}
 button:hover:not(:disabled){background:var(--brand-hover)}
 button.secondary{background:var(--brand-soft);color:var(--brand)}
 button.secondary:hover:not(:disabled){background:var(--brand-soft-hover)}
@@ -233,6 +241,44 @@ canvas.draw-pad{
 .passage-vi{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
 .hl-word{background:var(--amber-soft);color:var(--amber-ink);padding:1px 4px;border-radius:5px;font-weight:750}
 
+
+/* Speaking assessment */
+.speaking-intro{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;border:1px solid var(--brand-border);background:var(--brand-soft);border-radius:16px;margin-bottom:14px}
+.speaking-intro .intro-icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--card);display:grid;place-items:center;font-size:21px}
+.speaking-intro strong{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.speaking-intro p{margin:0;color:var(--muted);font-size:12.5px}
+.speaking-config{padding:16px;border-radius:16px}
+.speaking-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.speaking-result{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.speaking-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.speaking-score{display:flex;align-items:center;gap:12px}
+.speaking-score-ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);border:4px solid var(--brand);color:var(--ink);font-weight:850;font-size:17px}
+.speaking-score small{display:block;color:var(--muted);font-size:11px}
+.speaking-score strong{font-size:15px}
+.speaking-legend{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:12px}
+.speaking-legend span{display:inline-flex;align-items:center;gap:5px}
+.speaking-dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.speaking-dot.good{background:var(--green)}
+.speaking-dot.substitute{background:var(--red)}
+.speaking-dot.missing{background:var(--amber)}
+.speaking-dot.extra{background:var(--blue)}
+.speaking-compare{display:grid;grid-template-columns:1fr;gap:10px}
+.speaking-line{padding:12px;border-radius:12px;background:var(--ghost-bg);border:1px solid var(--line)}
+.speaking-line label{display:block;color:var(--muted);font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}
+.speaking-chars{font-size:25px;line-height:1.9;letter-spacing:1px;overflow-wrap:anywhere}
+.speaking-chars .char{display:inline-block;min-width:1.15em;text-align:center;margin:1px;border-radius:6px}
+.speaking-chars .char.good{background:var(--green-soft);color:var(--green-ink)}
+.speaking-chars .char.substitute{background:var(--red-soft);color:var(--red);text-decoration:underline;text-decoration-thickness:2px}
+.speaking-chars .char.missing{background:var(--amber-soft);color:var(--amber-ink);border:1px dashed var(--amber)}
+.speaking-chars .char.extra{background:var(--brand-soft);color:var(--blue);text-decoration:underline dotted}
+.speaking-diagnosis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.speaking-diagnosis article{padding:11px 12px;border-radius:12px;background:var(--ghost-bg);border:1px solid var(--line)}
+.speaking-diagnosis b{display:block;font-size:18px;color:var(--ink)}
+.speaking-diagnosis span{font-size:11px;color:var(--muted)}
+.speaking-tip{margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--amber-soft);color:var(--amber-ink);font-size:12px;line-height:1.55}
+.speaking-status{font-size:12px;color:var(--muted);margin:8px 0}
+@media(max-width:600px){.speaking-diagnosis{grid-template-columns:1fr 1fr}.speaking-chars{font-size:22px}.speaking-result{padding:12px}}
+
 /* Schedule rows */
 .task-row{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -299,7 +345,11 @@ tr:hover td{background:var(--tr-hover)}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){
   .grid2,.grid3,.grid4{grid-template-columns:1fr}
-  header{padding:14px;flex-direction:column;align-items:flex-start}
+  header{padding:12px 14px;flex-direction:row;align-items:center}
+  .brand{font-size:18px}
+  .header-right{gap:6px;justify-content:flex-end}
+  .streak-pill{font-size:11px;padding:4px 8px}
+  .theme-toggle{padding:5px 8px}
 }
 </style>
 </head>
@@ -311,6 +361,13 @@ tr:hover td{background:var(--tr-hover)}
     <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">🌙 Tối</button>
     <span class="streak-pill" id="xpDisplay">⭐ 0 XP</span>
     <span class="streak-pill" id="streakDisplay">🔥 0 ngày</span>
+    <div class="header-menu-wrap">
+      <button class="more-menu-btn" id="appMenuButton" type="button" aria-label="Mở menu" aria-haspopup="true" aria-expanded="false" onclick="toggleAppMenu(event)">⋮</button>
+      <div class="app-menu" id="appMenu" role="menu" hidden>
+        <button type="button" role="menuitem" onclick="installAppFromMenu()"><span>📲</span><span>Cài đặt ứng dụng</span></button>
+        <div class="menu-note" id="appMenuHint">Thêm 学习汉语 vào màn hình chính</div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -547,10 +604,18 @@ tr:hover td{background:var(--tr-hover)}
   <!-- LUYỆN NÓI -->
   <section id="speaking" class="panel">
     <div class="review-toolbar">
-      <h2>Luyện nói & Phát âm</h2>
+      <h2>🎙️ Luyện nói & Đánh giá phát âm</h2>
     </div>
 
-    <div class="card-box">
+    <div class="speaking-intro">
+      <div class="intro-icon">🗣️</div>
+      <div>
+        <strong>Luyện nói – biết mình đọc sai ở đâu</strong>
+        <p>Nghe mẫu, tự ghi âm, sau đó dùng nhận diện giọng nói để đối chiếu câu bạn đọc với câu gốc.</p>
+      </div>
+    </div>
+
+    <div class="card-box speaking-config">
       <div class="grid3">
         <div class="field">
           <label>Chủ đề</label>
@@ -583,8 +648,8 @@ tr:hover td{background:var(--tr-hover)}
           </select>
         </div>
       </div>
-      <div class="actions">
-        <button onclick="generateSpeakingPrompt()">✨ Tạo mẫu câu</button>
+      <div class="speaking-actions">
+        <button onclick="generateSpeakingPrompt()">✨ Tạo bài luyện nói</button>
       </div>
     </div>
 
@@ -595,17 +660,17 @@ tr:hover td{background:var(--tr-hover)}
         <div class="passage-vi" id="speakingVi"></div>
       </div>
 
-      <div class="actions">
+      <div class="speaking-actions">
         <button onclick="speakPassage('speakingZh')">🔊 Nghe mẫu</button>
         <button class="ghost" onclick="speechSynthesis.cancel()">■ Dừng</button>
         <button class="secondary" id="speakRecBtn" onclick="toggleAudioRec('speak')">● Ghi âm</button>
         <button class="ghost" id="speakPlayBtn" onclick="playAudioRec('speak')" disabled>▶ Nghe lại</button>
-        <button class="secondary" id="sttBtn" onclick="startChineseSpeechRecognition()">🎤 Nhận diện giọng nói</button>
+        <button class="secondary" id="sttBtn" onclick="startChineseSpeechRecognition()">🎯 Đánh giá phần nói</button>
       </div>
 
-      <p class="sub" id="speakRecStatus" style="margin-top:8px"></p>
+      <p class="speaking-status" id="speakRecStatus">Mẹo: nghe mẫu một lần, đọc thành tiếng rồi bấm “Đánh giá phần nói”.</p>
       <audio id="speakAudioEl" controls style="width:100%;max-width:480px;display:none;margin-top:8px"></audio>
-      <div id="sttResultBox" class="notice" style="display:none;margin-top:10px"></div>
+      <div id="sttResultBox" class="speaking-result" style="display:none" aria-live="polite"></div>
     </div>
   </section>
 
@@ -643,22 +708,6 @@ tr:hover td{background:var(--tr-hover)}
     </div>
 
     <div class="grid2">
-      <div class="card-box">
-        <h3>📲 Cài đặt ứng dụng</h3>
-        <p class="sub">Đưa 学习汉语 ra màn hình chính và mở như một ứng dụng độc lập.</p>
-        <div class="actions">
-          <button id="installAppBtn" onclick="installApp()">📲 Cài đặt 学习汉语</button>
-          <span class="pill" id="installStatus">Đang kiểm tra khả năng cài đặt…</span>
-        </div>
-        <details class="compact-box">
-          <summary>Không thấy nút cài đặt? Xem hướng dẫn</summary>
-          <p class="sub" style="margin-top:10px"><b>Android (Chrome):</b> Mở website bằng Chrome → menu ⋮ → “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.</p>
-          <p class="sub"><b>iPhone/iPad (Safari):</b> Nhấn nút Chia sẻ → “Thêm vào MH chính” → “Thêm”.</p>
-          <p class="sub"><b>Máy tính (Chrome/Edge):</b> Nhấn biểu tượng cài đặt ở thanh địa chỉ hoặc chọn “Cài đặt 学习汉语” trong menu trình duyệt.</p>
-          <p class="sub">Lưu ý: Trình duyệt chỉ cho cài PWA khi website được mở qua HTTPS hoặc localhost. Mở trực tiếp file index.html bằng file:// sẽ không có chức năng cài đặt.</p>
-        </details>
-      </div>
-
       <div class="card-box">
         <h3>📥 Nhập & Xuất dữ liệu</h3>
         <div class="actions">
@@ -838,6 +887,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 function applyTheme(theme) {
   const isDark = theme === 'dark';
   document.body.classList.toggle('dark-theme', isDark);
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0b0b0d' : '#312e81');
   const btn = document.getElementById('themeToggleBtn');
   if (btn) btn.textContent = isDark ? '☀️ Sáng' : '🌙 Tối';
 }
@@ -1858,48 +1909,164 @@ function playAudioRec(mode) {
   if (audioEl && audioBlobs[mode]) audioEl.play();
 }
 
+function normalizeChineseForCheck(text) {
+  return String(text || '').replace(/[\s，。！？、“”：；、,.!?;:'"（）()【】\[\]《》…—\-]/g, '');
+}
+
+function alignChineseText(target, spoken) {
+  const a = Array.from(normalizeChineseForCheck(target));
+  const b = Array.from(normalizeChineseForCheck(spoken));
+  const rows = a.length + 1, cols = b.length + 1;
+  const dp = Array.from({ length: rows }, () => Array(cols).fill(0));
+
+  for (let i = 0; i < rows; i++) dp[i][0] = i;
+  for (let j = 0; j < cols; j++) dp[0][j] = j;
+
+  for (let i = 1; i < rows; i++) {
+    for (let j = 1; j < cols; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
+    }
+  }
+
+  const alignedTarget = [];
+  const alignedSpoken = [];
+  let i = a.length, j = b.length;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && a[i - 1] === b[j - 1] && dp[i][j] === dp[i - 1][j - 1]) {
+      alignedTarget.unshift({ char: a[i - 1], type: 'good' });
+      alignedSpoken.unshift({ char: b[j - 1], type: 'good' });
+      i--; j--;
+    } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
+      alignedTarget.unshift({ char: a[i - 1], type: 'substitute' });
+      alignedSpoken.unshift({ char: b[j - 1], type: 'substitute' });
+      i--; j--;
+    } else if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) {
+      alignedTarget.unshift({ char: a[i - 1], type: 'missing' });
+      alignedSpoken.unshift({ char: '·', type: 'missing' });
+      i--;
+    } else {
+      alignedTarget.unshift({ char: '·', type: 'extra' });
+      alignedSpoken.unshift({ char: b[j - 1], type: 'extra' });
+      j--;
+    }
+  }
+
+  const correct = alignedTarget.filter(x => x.type === 'good').length;
+  const substitutions = alignedTarget.filter(x => x.type === 'substitute').length;
+  const missing = alignedTarget.filter(x => x.type === 'missing').length;
+  const extra = alignedSpoken.filter(x => x.type === 'extra').length;
+  const total = Math.max(a.length, 1);
+  const score = Math.max(0, Math.round((correct / total) * 100));
+  return { alignedTarget, alignedSpoken, correct, substitutions, missing, extra, score, targetLength: a.length, spokenLength: b.length };
+}
+
+function renderSpeakingEvaluation(target, transcript, confidence) {
+  const box = document.getElementById('sttResultBox');
+  const result = alignChineseText(target, transcript);
+  const renderChars = items => items.map(item =>
+    `<span class="char ${item.type}" title="${item.type === 'good' ? 'Khớp' : item.type === 'substitute' ? 'Khác với câu mẫu' : item.type === 'missing' ? 'Thiếu trong phần đọc' : 'Đọc thừa'}">${esc(item.char)}</span>`
+  ).join('');
+
+  let headline = result.score >= 90 ? 'Rất tốt! Bạn đọc khá sát câu mẫu.' :
+    result.score >= 70 ? 'Khá tốt! Hãy luyện thêm những chỗ được đánh dấu.' :
+    result.score >= 40 ? 'Bạn đã có nền tảng, hãy đọc chậm từng cụm.' :
+    'Thử nghe mẫu lại và đọc từng câu ngắn hơn nhé.';
+
+  const issues = [];
+  if (result.substitutions) issues.push(`Có ${result.substitutions} ký tự được nhận diện khác câu mẫu.`);
+  if (result.missing) issues.push(`Có ${result.missing} ký tự trong câu mẫu chưa được nhận diện.`);
+  if (result.extra) issues.push(`Có ${result.extra} ký tự được nhận diện thêm.`);
+  if (!issues.length) issues.push('Không phát hiện ký tự khác trong phần nhận diện.');
+
+  const confidenceNote = Number.isFinite(confidence)
+    ? `<p class="speaking-status">Độ tin cậy nhận diện của trình duyệt: ${Math.round(confidence * 100)}% (không phải điểm phát âm).</p>` : '';
+
+  box.innerHTML = `
+    <div class="speaking-result-head">
+      <div><strong>📊 Kết quả đối chiếu</strong><div class="speaking-status">${esc(headline)}</div></div>
+      <div class="speaking-score">
+        <div class="speaking-score-ring">${result.score}%</div>
+        <div><strong>Mức độ khớp</strong><small>${result.correct}/${result.targetLength || 0} ký tự khớp</small></div>
+      </div>
+    </div>
+    <div class="speaking-legend">
+      <span><i class="speaking-dot good"></i> Khớp</span>
+      <span><i class="speaking-dot substitute"></i> Đọc khác</span>
+      <span><i class="speaking-dot missing"></i> Bị thiếu</span>
+      <span><i class="speaking-dot extra"></i> Đọc thừa</span>
+    </div>
+    <div class="speaking-compare">
+      <div class="speaking-line"><label>Câu mẫu</label><div class="speaking-chars">${renderChars(result.alignedTarget)}</div></div>
+      <div class="speaking-line"><label>Trình duyệt nghe được</label><div class="speaking-chars">${renderChars(result.alignedSpoken)}</div></div>
+    </div>
+    <div class="speaking-diagnosis">
+      <article><b>${result.substitutions}</b><span>Ký tự đọc khác</span></article>
+      <article><b>${result.missing}</b><span>Ký tự bị thiếu</span></article>
+      <article><b>${result.extra}</b><span>Ký tự đọc thừa</span></article>
+      <article><b>${result.correct}</b><span>Ký tự khớp</span></article>
+    </div>
+    <div class="speaking-tip"><strong>🔎 Gợi ý luyện tập</strong><br>${issues.map(esc).join('<br>')}<br>Hãy tập trung đọc lại các vị trí màu đỏ và vàng, sau đó thử đánh giá lần nữa.</div>
+    ${confidenceNote}
+    <div class="speaking-actions"><button class="secondary" type="button" onclick="startChineseSpeechRecognition()">↻ Thử lại</button><button class="ghost" type="button" onclick="speakPassage('speakingZh')">🔊 Nghe mẫu lần nữa</button></div>
+    <p class="speaking-status">Lưu ý: kết quả dựa trên văn bản mà trình duyệt nhận diện. Công cụ giúp tìm chỗ khác/thiếu/thừa, chưa thể chấm chính xác thanh điệu, độ chuẩn âm hay ngữ điệu như giáo viên bản ngữ.</p>
+  `;
+  box.style.display = 'block';
+}
+
 function startChineseSpeechRecognition() {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   const box = document.getElementById('sttResultBox');
   box.style.display = 'block';
 
   if (!SpeechRec) {
-    box.className = 'notice warn';
-    box.innerHTML = '⚠️ Trình duyệt chưa hỗ trợ nhận diện giọng nói (dùng Chrome/Edge).';
+    box.className = 'speaking-result';
+    box.innerHTML = '<div class="notice warn">⚠️ Trình duyệt chưa hỗ trợ nhận diện giọng nói. Hãy thử Chrome hoặc Edge và cấp quyền micro.</div>';
     return;
   }
 
   const targetText = document.getElementById('speakingZh').textContent.trim();
+  if (!targetText) {
+    box.innerHTML = '<div class="notice warn">Bạn hãy tạo bài luyện nói trước nhé.</div>';
+    return;
+  }
+
   const recognition = new SpeechRec();
   recognition.lang = 'zh-CN';
   recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  recognition.continuous = false;
 
-  box.className = 'notice';
-  box.innerHTML = '🎤 Đang nghe...';
+  box.className = 'speaking-result';
+  box.innerHTML = '<div class="notice">🎤 Đang nghe bạn đọc tiếng Trung... Hãy đọc rõ ràng trong môi trường yên tĩnh.</div>';
+  const button = document.getElementById('sttBtn');
+  if (button) { button.disabled = true; button.textContent = '🎙️ Đang nghe...'; }
 
   recognition.onresult = event => {
-    const transcript = event.results[0][0].transcript;
-    const cleanTarget = targetText.replace(/[，。！？、“”：；\s]/g, '');
-    const cleanSpoken = transcript.replace(/[，。！？、“”：；\s]/g, '');
-
-    let matchedChars = 0;
-    for (const ch of cleanTarget) {
-      if (cleanSpoken.includes(ch)) matchedChars++;
-    }
-    const charMatchRate = cleanTarget.length ? Math.round((matchedChars / cleanTarget.length) * 100) : 0;
-
-    box.className = 'notice ok';
-    box.innerHTML = `Nghe được: <b>${esc(transcript)}</b> · Khớp: <b>${charMatchRate}%</b>`;
+    const transcript = event.results[0][0].transcript || '';
+    const confidence = event.results[0][0].confidence;
+    renderSpeakingEvaluation(targetText, transcript, confidence);
     recordActivity(10);
     save();
   };
 
-  recognition.onerror = e => {
-    box.className = 'notice warn';
-    box.innerHTML = `⚠️ Lỗi nhận diện (${esc(e.error)}).`;
+  recognition.onerror = event => {
+    box.innerHTML = `<div class="notice warn">⚠️ Không nhận diện được giọng nói (${esc(event.error)}). Hãy kiểm tra quyền micro và thử lại.</div>`;
   };
 
-  recognition.start();
+  recognition.onend = () => {
+    if (button) { button.disabled = false; button.textContent = '🎯 Đánh giá phần nói'; }
+  };
+
+  try { recognition.start(); }
+  catch (error) {
+    box.innerHTML = '<div class="notice warn">Không thể khởi động micro. Hãy tải lại trang và thử lại.</div>';
+    if (button) { button.disabled = false; button.textContent = '🎯 Đánh giá phần nói'; }
+  }
 }
 
 /* LỊCH HỌC */
@@ -2068,52 +2235,66 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// PWA: install prompt (Chrome/Edge/Android) + iOS guidance.
+// PWA: cài đặt nhanh từ menu ba chấm.
 let deferredInstallPrompt = null;
-const installButton = document.getElementById('installAppBtn');
-const installStatus = document.getElementById('installStatus');
+const appMenu = document.getElementById('appMenu');
+const appMenuButton = document.getElementById('appMenuButton');
+const appMenuHint = document.getElementById('appMenuHint');
 function isAppInstalled() {
   return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 }
-function updateInstallUI() {
-  if (!installButton || !installStatus) return;
-  if (isAppInstalled()) {
-    installButton.hidden = true;
-    installStatus.textContent = 'Đã cài đặt trên thiết bị';
-  } else if (deferredInstallPrompt) {
-    installButton.hidden = false;
-    installButton.disabled = false;
-    installStatus.textContent = 'Sẵn sàng cài đặt';
-  } else {
-    installButton.hidden = false;
-    installButton.disabled = false;
-    installStatus.textContent = 'Xem hướng dẫn cài đặt bên dưới';
-  }
+function toggleAppMenu(event) {
+  if (event) event.stopPropagation();
+  const opening = appMenu.hidden;
+  appMenu.hidden = !opening;
+  appMenuButton.setAttribute('aria-expanded', String(opening));
+  if (opening) appMenu.querySelector('button')?.focus();
+}
+function closeAppMenu() {
+  if (!appMenu || appMenu.hidden) return;
+  appMenu.hidden = true;
+  appMenuButton.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', event => {
+  if (!event.target.closest('.header-menu-wrap')) closeAppMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeAppMenu();
+});
+function updateInstallMenu() {
+  if (!appMenuHint) return;
+  if (isAppInstalled()) appMenuHint.textContent = '学习汉语 đã được cài trên thiết bị này';
+  else if (deferredInstallPrompt) appMenuHint.textContent = 'Sẵn sàng thêm ứng dụng vào màn hình chính';
+  else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) appMenuHint.textContent = 'Safari: Chia sẻ → Thêm vào màn hình chính';
+  else appMenuHint.textContent = 'Thêm 学习汉语 vào màn hình chính';
 }
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
   deferredInstallPrompt = event;
-  updateInstallUI();
+  updateInstallMenu();
 });
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
-  updateInstallUI();
+  updateInstallMenu();
+  closeAppMenu();
 });
-async function installApp() {
+async function installAppFromMenu() {
+  closeAppMenu();
   if (isAppInstalled()) return alert('学习汉语 đã được cài đặt trên thiết bị này.');
-  if (!deferredInstallPrompt) {
-    const guide = /iphone|ipad|ipod/i.test(navigator.userAgent)
-      ? 'Trên iPhone/iPad: mở bằng Safari → Chia sẻ → Thêm vào MH chính → Thêm.'
-      : 'Hãy mở website qua HTTPS (hoặc localhost), sau đó dùng menu trình duyệt và chọn “Cài đặt ứng dụng” / “Thêm vào màn hình chính”.';
-    return alert(guide);
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    updateInstallMenu();
+    if (choice?.outcome === 'accepted') return;
+    return;
   }
-  deferredInstallPrompt.prompt();
-  const choice = await deferredInstallPrompt.userChoice;
-  if (choice && choice.outcome === 'accepted') installStatus.textContent = 'Đã chấp nhận cài đặt';
-  deferredInstallPrompt = null;
-  updateInstallUI();
+  const guide = /iphone|ipad|ipod/i.test(navigator.userAgent)
+    ? 'Để cài 学习汉语 trên iPhone: mở trang này bằng Safari → nhấn nút Chia sẻ → chọn “Thêm vào màn hình chính” → nhấn “Thêm”.'
+    : 'Nếu chưa hiện cửa sổ cài đặt: mở website bằng Chrome hoặc Edge, nhấn menu ⋮ của trình duyệt rồi chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”. Hãy chắc chắn bạn đang mở website bằng HTTPS.';
+  alert(guide);
 }
-updateInstallUI();
+updateInstallMenu();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Không thể đăng ký offline cache:', err)));
 }
